@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_desc %}GreenBet — casino en ligne sobre et éco-responsable.{% endblock %}">
+  <title>{% block title %}GreenBet ♠{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="nav">
+  <a href="{{ url_for('main.index') }}" class="nav-logo">♠ GreenBet</a>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('jeu.catalogue') }}">Jeux</a></li>
+    <li><a href="{{ url_for('partie.classement') }}">Classement</a></li>
+    {% if session.get('role') == 'admin' %}
+    <li><a href="{{ url_for('admin.list_users') }}">Administration</a></li>
+    {% endif %}
+  </ul>
+  <div class="nav-actions">
+    {% if session.get('user_id') %}
+      <span class="solde-display">{{ session.pseudo }} · <strong id="solde-nav">{% if session.get('user_id') %}{{ session.get('solde', '—') }}{% endif %} pts</strong></span>
+      <a href="{{ url_for('user.dashboard') }}" class="btn btn-ghost btn-sm">Mon espace</a>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm">Déconnexion</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Connexion</a>
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Inscription</a>
+    {% endif %}
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="alerts">
+  {% for cat, msg in messages %}
+  <div class="alert alert-{{ cat }}">{{ msg }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div>♠ GreenBet — Projet pédagogique EFREI Paris · Numérique Durable TI616 · Jeu fictif, aucun argent réel</div>
+  <div class="mt-1">Pages légères · Zéro tracker · Zéro framework · CO₂ minimal</div>
+</footer>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
